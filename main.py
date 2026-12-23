@@ -49,10 +49,10 @@ def find_longest_total_sequence(user_word: str, file_word: str) -> int:
 
 
 def autocomplete(
-    query: str,
-    words: List[str],
-    min_similarity: float = 0.5,
-    top_n: int = 5
+        query: str,
+        words: List[str],
+        min_similarity: float = 0.5,
+        top_n: int = 5
 ) -> List[Dict[str, Any]]:
     """Generates autocompletion suggestions using dynamic programming LCS."""
     normalized_query = query.strip().lower()
