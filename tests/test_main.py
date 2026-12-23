@@ -48,8 +48,6 @@ def test_create_parser_defaults():
     args = parser.parse_args([])
 
     assert args.query == ""
-    assert args.word == ""
-    assert args.dict == "words.json"
     assert args.min_similarity == 0.5
     assert args.top_n == 5
 
@@ -59,12 +57,10 @@ def test_create_parser_custom_args():
     parser = create_parser()
     args = parser.parse_args([
         "cat",
-        "--dict", "custom_words.json",
         "--min_similarity", "0.8",
         "--top-n", "10"
     ])
 
     assert args.query == "cat"
-    assert args.dict == "custom_words.json"
     assert args.min_similarity == 0.8
     assert args.top_n == 10
